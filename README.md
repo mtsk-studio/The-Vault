@@ -1,5 +1,13 @@
 # The Vault
 
+
+> **Project status: Discontinued — source only.**
+>
+> The Vault was my first Android hobby project, built for fun and to learn application development. I am sharing it as a record of my early work, not as a maintained product.
+>
+> No prebuilt APK is provided. If you would like to explore the project, download or clone the source code and build the application yourself using Android Studio and Gradle. This project will not receive future updates, bug fixes, security patches or official support. Do not rely on it for storing real sensitive information.
+
+
 The Vault is a local-first Android app for storing sensitive information. It focuses on on-device security, discreet access, and encrypted backups while keeping your data offline.
 
 ## Highlights
@@ -53,14 +61,9 @@ The Vault is a local-first Android app for storing sensitive information. It foc
 
 ## Releases
 
-[GitHub releases](https://github.com/mtsk-studio/The-Vault/releases) contain versioned source archives. Production APKs require the original release keystore; CI builds are not production-signed.
+The [v1.0.0 release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.0) contains source code only. No official APK or signed binary is distributed.
 
-## Release Signing
-Copy `keystore.properties.example` to `keystore.properties`, fill in your values, then build:
-
-```bash
-./gradlew assembleRelease
-```
+For local experimentation, use the current [main branch](https://github.com/mtsk-studio/The-Vault/tree/main), which contains build-configuration corrections made after the historical v1.0.0 snapshot. The historical archive may require build-tool adjustments. Build success is not guaranteed.
 
 ## Permissions
 - Camera: intruder capture when enabled
@@ -75,7 +78,7 @@ Copy `keystore.properties.example` to `keystore.properties`, fill in your values
 - Backups are encrypted and include integrity checks. Store recovery phrases securely.
 
 ## Contributing
-See `CONTRIBUTING.md`.
+This project is no longer maintained; contributions and feature requests are not actively reviewed.
 
 ## License
 All rights reserved. See `LICENSE`.
