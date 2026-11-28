@@ -13,6 +13,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
     env:
       TAG: ${{ inputs.release_tag || github.ref_name }}
     steps:
@@ -23,19 +26,88 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Verify historical wrapper and distribution
+        run: |
+          if grep -Fq 'gradle-8.11.1-bin.zip' gradle/wrapper/gradle-wrapper.properties; then
+            curl --fail --silent --show-error --location https://raw.githubusercontent.com/gradle/gradle/v8.11.1/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+            echo '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+            if ! grep -q '^distributionSha256Sum=' gradle/wrapper/gradle-wrapper.properties; then
+              printf '\ndistributionSha256Sum=f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6\n' >> gradle/wrapper/gradle-wrapper.properties
+            fi
+          fi
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify source version
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           grep -F "versionName = \"${TAG#v}\"" app/build.gradle.kts
+      - name: Configure original release signing if available
+        id: signing
+        env:
+          VAULT_KEYSTORE_BASE64: ${{ secrets.VAULT_KEYSTORE_BASE64 }}
+          VAULT_STORE_PASSWORD: ${{ secrets.VAULT_STORE_PASSWORD }}
+          VAULT_KEY_ALIAS: ${{ secrets.VAULT_KEY_ALIAS }}
+          VAULT_KEY_PASSWORD: ${{ secrets.VAULT_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$VAULT_KEYSTORE_BASE64" || -z "$VAULT_STORE_PASSWORD" || -z "$VAULT_KEY_ALIAS" || -z "$VAULT_KEY_PASSWORD" ]]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "Original signing secrets absent; building verification artifact only."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import base64, os, pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'vault-release.jks'
+          p.write_bytes(base64.b64decode(os.environ['VAULT_KEYSTORE_BASE64'],validate=True))
+          def esc(s):
+              return ''.join('\\u%04x'%ord(c) if ord(c)<32 or ord(c)>126 else '\\'+c if c in '\\:=#! ' else c for c in s)
+          values={'storeFile':str(p),'storePassword':os.environ['VAULT_STORE_PASSWORD'],'keyAlias':os.environ['VAULT_KEY_ALIAS'],'keyPassword':os.environ['VAULT_KEY_PASSWORD']}
+          pathlib.Path('keystore.properties').write_text(''.join(k+'='+esc(v)+'\n' for k,v in values.items()),encoding='ascii')
+          PY
+          echo "signed=true" >> "$GITHUB_OUTPUT"
       - name: Build and test
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
+      - name: Verify signing before publishing
+        if: steps.signing.outputs.signed == 'true'
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          test -f "$apk"
+          verifier="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$verifier" verify --verbose "$apk"
+          mkdir -p release-output
+          cp "$apk" "release-output/The-Vault-${TAG#v}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: vault-release-build
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
-      - name: Signing status
-        run: echo 'Release artifact is unsigned unless the original release signing configuration is supplied. Do not distribute it as a production-signed APK.'
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.signed == 'true'
+        with:
+          name: signed-release
+          path: release-output/*.apk
+          if-no-files-found: error
+      - name: Clean signing material
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/vault-release.jks"
+  publish:
+    needs: build
+    if: needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.release_tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-release
+          path: release-output
+      - name: Publish production-signed APK
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-output/*.apk --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" release-output/*.apk --repo "$GITHUB_REPOSITORY" --verify-tag --title "The Vault ${TAG#v}" --generate-notes
+          fi
