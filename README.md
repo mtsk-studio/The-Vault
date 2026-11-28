@@ -32,7 +32,7 @@ The Vault is a local-first Android app for storing sensitive information. It foc
 
 ## Requirements
 - Android Studio (latest stable)
-- JDK 11
+- JDK 17 (Gradle runtime; app targets Java 11)
 - Android SDK 34
 - Device or emulator with API 26+
 
@@ -50,6 +50,10 @@ The Vault is a local-first Android app for storing sensitive information. It foc
 ```bash
 ./gradlew installDebug
 ```
+
+## Releases
+
+[GitHub releases](https://github.com/mtsk-studio/The-Vault/releases) contain versioned source archives. Production APKs require the original release keystore; CI builds are not production-signed.
 
 ## Release Signing
 Copy `keystore.properties.example` to `keystore.properties`, fill in your values, then build:
