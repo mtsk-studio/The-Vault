@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/branding/cover.png" width="100%" alt="The Vault — discontinued Android hobby project, source only">
+</p>
+
 # The Vault
 
 
@@ -9,6 +13,8 @@
 
 
 The Vault is a local-first Android app for storing sensitive information. It focuses on on-device security, discreet access, and encrypted backups while keeping your data offline.
+
+[Explore screenshots](#screenshots) · [Build from source](#build-and-run) · [Security notes](#security-notes) · [MTSK Studio](https://github.com/mtsk-studio)
 
 ## Highlights
 - Multi-vault organization with folders and tags
@@ -23,10 +29,10 @@ The Vault is a local-first Android app for storing sensitive information. It foc
 
 ## Screenshots
 <p align="center">
-  <img src="docs/screenshots/01.jpg" width="22%" />
-  <img src="docs/screenshots/02.jpg" width="22%" />
-  <img src="docs/screenshots/03.jpg" width="22%" />
-  <img src="docs/screenshots/04.jpg" width="22%" />
+  <img src="docs/screenshots/01.jpg" width="22%" alt="The Vault application screenshot 1" />
+  <img src="docs/screenshots/02.jpg" width="22%" alt="The Vault application screenshot 2" />
+  <img src="docs/screenshots/03.jpg" width="22%" alt="The Vault application screenshot 3" />
+  <img src="docs/screenshots/04.jpg" width="22%" alt="The Vault application screenshot 4" />
 </p>
 
 ## Tech Stack
