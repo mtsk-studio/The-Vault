@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/branding/cover-v2.png" width="100%" alt="The Vault — discontinued Android hobby project, source only">
+  <img src="docs/branding/cover-v3.png" width="100%" alt="The Vault — discontinued Android hobby project, source only">
 </p>
 
 # The Vault
