@@ -2,7 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.0.1] - 2026-12-01
+- Final signed APK for historical preservation, built from the current source.
+- Includes existing build-configuration and dependency corrections.
+- Project remains discontinued; no ongoing maintenance or security support.
 
 ## [1.0.0] - 2026-02-28
 ### Added

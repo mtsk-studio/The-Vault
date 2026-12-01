@@ -1,20 +1,20 @@
 <p align="center">
-  <img src="docs/branding/cover-v3.png" width="100%" alt="The Vault — discontinued Android hobby project, source only">
+  <img src="docs/branding/cover-v3.png" width="100%" alt="The Vault — discontinued Android hobby project">
 </p>
 
 # The Vault
 
 
-> **Project status: Discontinued — source only.**
+> **Project status: Discontinued.**
 >
 > The Vault was my first Android hobby project, built for fun and to learn application development. I am sharing it as a record of my early work, not as a maintained product.
 >
-> No prebuilt APK is provided. If you would like to explore the project, download or clone the source code and build the application yourself using Android Studio and Gradle. This project will not receive future updates, bug fixes, security patches or official support. Do not rely on it for storing real sensitive information.
+> A signed APK is available in the [final release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) for demonstration and historical preservation. This project will not receive future updates, bug fixes, security patches or official support. Do not rely on it for storing real sensitive information.
 
 
 The Vault is a local-first Android app for storing sensitive information. It focuses on on-device security, discreet access, and encrypted backups while keeping your data offline.
 
-[Explore screenshots](#screenshots) · [Build from source](#build-and-run) · [Security notes](#security-notes) · [MTSK Studio](https://github.com/mtsk-studio)
+[Download APK](https://github.com/mtsk-studio/The-Vault/releases/latest) · [Explore screenshots](#screenshots) · [Build from source](#build-and-run) · [Security notes](#security-notes) · [MTSK Studio](https://github.com/mtsk-studio)
 
 ## Highlights
 - Multi-vault organization with folders and tags
@@ -67,9 +67,9 @@ The Vault is a local-first Android app for storing sensitive information. It foc
 
 ## Releases
 
-The [v1.0.0 release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.0) contains source code only. No official APK or signed binary is distributed.
+The [final v1.0.1 release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) includes a signed Android APK for demonstration purposes. The project remains discontinued and unsupported.
 
-For local experimentation, use the current [main branch](https://github.com/mtsk-studio/The-Vault/tree/main), which contains build-configuration corrections made after the historical v1.0.0 snapshot. The historical archive may require build-tool adjustments. Build success is not guaranteed.
+The original [v1.0.0 historical snapshot](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.0) remains available.
 
 ## Permissions
 - Camera: intruder capture when enabled
