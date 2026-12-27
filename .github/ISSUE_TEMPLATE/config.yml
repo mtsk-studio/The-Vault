@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project status
+    url: https://github.com/mtsk-studio/The-Vault/blob/main/CONTRIBUTING.md
+    about: Development has ended. Bug reports and feature requests are no longer reviewed.
+  - name: Security and data handling
+    url: https://github.com/mtsk-studio/The-Vault/blob/main/SECURITY.md
+    about: Read the limitations of the final release before trying it with sample data.

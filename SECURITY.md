@@ -1,29 +1,15 @@
-# Security Policy
+# Security and data handling
 
-## Scope
-The Vault is a local-first Android app. Security issues can include, but are not limited to:
-- Encryption or key management weaknesses
-- Authentication or lockout bypasses
-- Data leakage (database, files, backups, logs)
-- Backup or restore integrity problems
-- Privilege escalation or sandbox escape
+**No version of The Vault is supported.** Development ended with [v1.0.1](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1). There are no planned security updates or monitored support channels. Use only fictional entries and disposable files when exploring the app.
 
-## Reporting a Vulnerability
-Please do not open public issues for security-sensitive reports.
+## What to know before trying it
 
-Use one of these options:
-- GitHub Security Advisories for this repository (preferred)
-- If advisories are not available, open an issue with minimal details and ask for a private channel
+- The final APK declares `ACCESS_NETWORK_STATE` but does not request `INTERNET`. The app stores vault data locally.
+- The app encrypts selected content fields. Item names, descriptions and other metadata may remain readable in the [local database](app/src/main/java/com/vault/srd/data/Entities.kt).
+- Optional settings can delete original files after import or wipe vault contents after repeated failed unlock attempts.
+- The optional intruder capture feature uses the camera after failed unlock attempts. Other permissions support biometric unlock, vibration, notifications and background backup tasks. See the [app manifest](app/src/main/AndroidManifest.xml).
+- The [published checksum](README.md#final-release) identifies the final APK. It does not establish that the app is safe for sensitive data.
 
-Include:
-- A clear description of the issue and impact
-- Steps to reproduce
-- Affected versions or commit hashes
-- Any proof-of-concept code if available
+## Reporting concerns
 
-We will acknowledge receipt and follow up as quickly as possible.
-
-## Security Tips for Users
-- Use a strong PIN and enable biometric unlock where available.
-- Keep your device OS up to date.
-- Store backup recovery phrases securely and offline.
+Please keep private data, PINs, recovery phrases, backups and sensitive technical details out of public issues and discussions. This project has no active vulnerability response process.

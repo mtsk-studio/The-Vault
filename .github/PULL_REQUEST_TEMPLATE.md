@@ -1,18 +1,3 @@
-## Description
-Please include a summary of the changes and related context. Include any relevant issue numbers.
+The Vault is discontinued. Pull requests are no longer reviewed. See the [project status](https://github.com/mtsk-studio/The-Vault/blob/main/CONTRIBUTING.md).
 
-## Type of Change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to change)
-- [ ] Documentation update
-
-## How Has This Been Tested?
-Please describe the tests that you ran to verify your changes.
-
-## Checklist
-- [ ] My code follows the code style of this project
-- [ ] I have updated the documentation accordingly
-- [ ] I have added tests to cover my changes
-- [ ] All new and existing tests passed
-- [ ] I have reviewed my own code
+Please keep private vault data, credentials and recovery phrases out of submissions.

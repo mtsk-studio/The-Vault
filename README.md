@@ -1,90 +1,82 @@
 <p align="center">
-  <img src="docs/branding/cover-v4.png" width="100%" alt="The Vault — discontinued Android hobby project">
+  <img src="docs/branding/cover-v4.png" width="100%" alt="The Vault — Android privacy vault by MTSK Studio">
 </p>
 
 # The Vault
 
+The Vault was my first working Android app. I made it for fun while learning Kotlin and Jetpack Compose. It organizes notes, passwords, photos, files and contacts in separate vaults on one device.
 
-> **Project status: Discontinued.**
+> [!WARNING]
+> **Discontinued · Final version 1.0.1**
 >
-> The Vault was my first Android hobby project, built for fun and to learn application development. I am sharing it as a record of my early work, not as a maintained product.
->
-> A signed APK is available in the [final release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) for demonstration and historical preservation. This project will not receive future updates, bug fixes, security patches or official support. Do not rely on it for storing real sensitive information.
+> I keep this project here as a record of where I started. There are no further updates, security patches or support. If you explore the app, use sample data only.
 
-
-The Vault is a local-first Android app for storing sensitive information. It focuses on on-device security, discreet access, and encrypted backups while keeping your data offline.
-
-[Download APK](https://github.com/mtsk-studio/The-Vault/releases/latest) · [Explore screenshots](#screenshots) · [Build from source](#build-and-run) · [Security notes](#security-notes) · [MTSK Studio](https://github.com/mtsk-studio)
-
-## Highlights
-- Multi-vault organization with folders and tags
-- Encrypted content fields (AES-GCM) with per-vault keys stored in Android Keystore
-- Biometric unlock and strict biometric mode per vault
-- Decoy vault and panic PIN support
-- Stealth app icon disguises
-- Intruder selfie capture after failed unlock attempts
-- Auto-lock, lockout protection, and inactivity timeout
-- Secure clipboard clearing for copied secrets
-- Offline encrypted backups (`.vltbck`) with recovery phrase support
+[Final release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) · [Screenshots](#screenshots) · [Build notes](#build-notes) · [Security notes](SECURITY.md)
 
 ## Screenshots
-<p align="center">
-  <img src="docs/screenshots/01.jpg" width="22%" alt="The Vault application screenshot 1" />
-  <img src="docs/screenshots/02.jpg" width="22%" alt="The Vault application screenshot 2" />
-  <img src="docs/screenshots/03.jpg" width="22%" alt="The Vault application screenshot 3" />
-  <img src="docs/screenshots/04.jpg" width="22%" alt="The Vault application screenshot 4" />
-</p>
 
-## Tech Stack
-- Kotlin + Jetpack Compose
-- Room (local database)
-- AndroidX Security Crypto
-- Koin (dependency injection)
-- WorkManager
-- CameraX (intruder capture)
-- BouncyCastle + Zstd (backup crypto and compression)
+| Dashboard | Access settings | Privacy controls | Backup options |
+| :---: | :---: | :---: | :---: |
+| [![Five color-coded vaults](docs/screenshots/01.jpg)](docs/screenshots/01.jpg) | [![Icon colors, decoy PIN and inactivity lock](docs/screenshots/02.jpg)](docs/screenshots/02.jpg) | [![Import, camera and clipboard controls](docs/screenshots/03.jpg)](docs/screenshots/03.jpg) | [![Fingerprint unlock, auto-wipe and backup options](docs/screenshots/04.jpg)](docs/screenshots/04.jpg) |
 
-## Requirements
-- Android Studio (latest stable)
-- JDK 17 (Gradle runtime; app targets Java 11)
-- Android SDK 34
-- Device or emulator with API 26+
+## What I built
 
-## Build And Run
-1. Clone the repo.
-2. Open the project in Android Studio and sync Gradle.
-3. Build a debug APK.
+- **Organization.** Each vault has its own PIN. Folders, tags and search help you find saved items.
+- **Access controls.** The app supports biometric unlock, an inactivity lock, a decoy vault and alternate launcher icons.
+- **Privacy settings.** You can clear copied text on a timer, randomize the PIN keypad or enable camera capture after failed unlock attempts.
+- **Offline backups.** The app exports encrypted `.vltbck` files and includes a restore flow with recovery phrases.
 
-```bash
-./gradlew assembleDebug
+## Final release
+
+[The Vault v1.0.1](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) includes the signed demonstration APK for Android 8.0 (API 26) or later. The [original v1.0.0 snapshot](https://github.com/mtsk-studio/The-Vault/tree/v1.0.0) preserves the first version of the source.
+
+<details>
+<summary>APK details and SHA-256 checksum</summary>
+
+| Field | Value |
+| --- | --- |
+| File | [The-Vault-1.0.1.apk](https://github.com/mtsk-studio/The-Vault/releases/download/v1.0.1/The-Vault-1.0.1.apk) |
+| Application ID | `com.vault.srd` |
+| Version code | `2` |
+| Size | 8,352,659 bytes |
+
+SHA-256 of the published APK
+
+```text
+ff74202d7176a8a317ad9a80761d81f8505315bb99046135ee990f461dc0b871
 ```
 
-4. Install on a device or emulator.
+Version 1.0.1 uses a new signing certificate. Android may reject an in-place update over a differently signed build.
 
-```bash
-./gradlew installDebug
+</details>
+
+## Build notes
+
+The [Android app](app/src/main/java/com/vault/srd) uses Kotlin, Jetpack Compose, Room, Koin, WorkManager and CameraX. The [build configuration](app/build.gradle.kts) targets Android API 34 and Java 11 bytecode.
+
+<details>
+<summary>Build a debug APK from the final source</summary>
+
+Use JDK 17 for Gradle, Android SDK Platform 34 and the included Gradle 8.11.1 wrapper. From the repository root, run the command for your platform.
+
+**macOS or Linux**
+
+```sh
+./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-## Releases
+**Windows PowerShell**
 
-The [final v1.0.1 release](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) includes a signed Android APK for demonstration purposes. The project remains discontinued and unsupported.
+```powershell
+.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
 
-The original [v1.0.0 historical snapshot](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.0) remains available.
+The debug APK is in `app/build/outputs/apk/debug/`. The original assembly task also copies APKs into the working directory and the parent of the project directory. Use a separate working folder to keep these copies together.
 
-## Permissions
-- Camera: intruder capture when enabled
-- Biometric: unlock and strict biometric mode
-- Notifications and foreground service: long-running backup tasks
-- Vibrate: UI feedback
+</details>
 
-## Security Notes
-- The app stores data on-device and does not request network permissions.
-- Sensitive fields are encrypted before storage. Metadata like item names or descriptions may remain plaintext.
-- Files are stored in app-private storage and deleted with a best-effort secure wipe.
-- Backups are encrypted and include integrity checks. Store recovery phrases securely.
+## Project status and license
 
-## Contributing
-This project is no longer maintained; contributions and feature requests are not actively reviewed.
+[Release history](CHANGELOG.md) · [Maintenance and contributions](CONTRIBUTING.md)
 
-## License
-All rights reserved. See `LICENSE`.
+All rights reserved. See the [license](LICENSE).

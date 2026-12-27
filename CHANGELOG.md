@@ -1,19 +1,16 @@
-# Changelog
+# Release history
 
-All notable changes to this project will be documented in this file.
+## [1.0.1](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.1) · December 1, 2026
 
-## [1.0.1] - 2026-12-01
-- Final signed APK for historical preservation, built from the current source.
-- Includes existing build-configuration and dependency corrections.
-- Project remains discontinued; no ongoing maintenance or security support.
+Final release. This version includes build configuration and dependency corrections, along with the signed demonstration APK. Development ended here.
 
-## [1.0.0] - 2026-02-28
-### Added
-- Local vaults for notes, passwords, files, and contacts
-- Per-vault PIN protection and encrypted content fields
-- Biometric unlock and strict biometric mode
-- Stealth app icon disguises and decoy vault support
-- Panic PIN and auto-wipe protection after repeated failed attempts
-- Intruder selfie capture for failed unlock attempts
-- Offline encrypted backups (`.vltbck`) with recovery phrase support
-- Folder and tag organization with global search
+## [1.0.0](https://github.com/mtsk-studio/The-Vault/releases/tag/v1.0.0) · February 28, 2026
+
+Original source snapshot. The first version included the following features.
+
+- Local vaults for notes, passwords, images, files and contacts
+- Folders, tags and global search
+- Per-vault PINs, encrypted content fields and biometric unlock
+- Launcher icon disguises, a decoy vault and a panic PIN
+- Optional camera capture and automatic wiping after failed unlock attempts
+- Offline encrypted backups (`.vltbck`) and recovery phrases
