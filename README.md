@@ -73,6 +73,8 @@ Use JDK 17 for Gradle, Android SDK Platform 34 and the included Gradle 8.11.1 wr
 
 The debug APK is in `app/build/outputs/apk/debug/`. The original assembly task also copies APKs into the working directory and the parent of the project directory. Use a separate working folder to keep these copies together.
 
+**Test coverage.** The final source marks [SecurityManagerTest](app/src/test/java/com/vault/srd/security/SecurityManagerTest.kt) with `@Ignore` because of a mocking issue. Gradle skips both PIN tests, so a successful build does not verify PIN handling.
+
 </details>
 
 ## Project status and license
