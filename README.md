@@ -62,18 +62,21 @@ Use JDK 17 for Gradle, Android SDK Platform 34 and the included Gradle 8.11.1 wr
 **macOS or Linux**
 
 ```sh
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew assembleDebug
 ```
 
 **Windows PowerShell**
 
 ```powershell
-.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
+.\gradlew.bat assembleDebug
 ```
 
 The debug APK is in `app/build/outputs/apk/debug/`. The original assembly task also copies APKs into the working directory and the parent of the project directory. Use a separate working folder to keep these copies together.
 
-**Test coverage.** The final source marks [SecurityManagerTest](app/src/test/java/com/vault/srd/security/SecurityManagerTest.kt) with `@Ignore` because of a mocking issue. Gradle skips both PIN tests, so a successful build does not verify PIN handling.
+**Optional checks on the final source**
+
+- `testDebugUnitTest` skips both PIN tests. The original [SecurityManagerTest](app/src/test/java/com/vault/srd/security/SecurityManagerTest.kt) class uses `@Ignore` because of a mocking issue.
+- `lintDebug` reported five `ProduceStateDoesNotAssignValue` errors and 105 warnings in a local check with JDK 21. All five flagged blocks contain a `value` assignment. The original source is preserved without suppressing these findings.
 
 </details>
 
