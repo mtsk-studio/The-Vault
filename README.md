@@ -1,6 +1,6 @@
-<p align="center">
-  <img src="docs/branding/cover-v4.png" width="100%" alt="The Vault — Android privacy vault by MTSK Studio">
-</p>
+<a href="https://github.com/mtsk-studio">
+  <img src="https://raw.githubusercontent.com/mtsk-studio/mtsk-studio/main/assets/the-vault-cover-v4.png" width="100%" alt="01 / MTSK Studio — The Vault · Android privacy vault">
+</a>
 
 # The Vault
 
